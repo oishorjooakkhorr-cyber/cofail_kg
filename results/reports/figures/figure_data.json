@@ -1,0 +1,1498 @@
+{
+  "fig01_sample_flow": {
+    "biohopr_rows": 15266,
+    "excluded": 201,
+    "expansion": 400,
+    "inconsistent": 15,
+    "leaky": 186,
+    "pilot": 100,
+    "primary": 7176,
+    "relation_types": 13,
+    "relation_types_pass": 9,
+    "rows_in_failed_types": 7889,
+    "saturated": 0,
+    "validated": 7377
+  },
+  "fig02_pipeline": {
+    "agents": [
+      "Gemma4-12B",
+      "Granite41-8B",
+      "Ministral3-14B",
+      "Cogito-14B"
+    ]
+  },
+  "fig03_task_schematic": {
+    "illustration": true
+  },
+  "fig04_sample_composition": {
+    "rows": [
+      {
+        "population": 3028,
+        "relation_type": "drug:gene/protein:disease",
+        "sample": 51
+      },
+      {
+        "population": 852,
+        "relation_type": "disease:gene/protein:drug",
+        "sample": 16
+      },
+      {
+        "population": 847,
+        "relation_type": "disease:drug:effect/phenotype",
+        "sample": 336
+      },
+      {
+        "population": 577,
+        "relation_type": "gene/protein:disease:drug",
+        "sample": 11
+      },
+      {
+        "population": 503,
+        "relation_type": "effect/phenotype:disease:drug",
+        "sample": 55
+      },
+      {
+        "population": 459,
+        "relation_type": "gene/protein:drug:disease",
+        "sample": 9
+      },
+      {
+        "population": 376,
+        "relation_type": "disease:drug:gene/protein",
+        "sample": 8
+      },
+      {
+        "population": 321,
+        "relation_type": "drug:disease:gene/protein",
+        "sample": 8
+      },
+      {
+        "population": 213,
+        "relation_type": "drug:disease:effect/phenotype",
+        "sample": 6
+      }
+    ]
+  },
+  "fig05_episode_status": {
+    "ERROR": [
+      0,
+      1,
+      5,
+      36
+    ],
+    "PARSE_FAIL": [
+      2,
+      13,
+      49,
+      2
+    ],
+    "SUCCESS": [
+      498,
+      486,
+      446,
+      462
+    ],
+    "TIMEOUT": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "agents": [
+      "Gemma4-12B",
+      "Granite41-8B",
+      "Ministral3-14B",
+      "Cogito-14B"
+    ],
+    "episodes": [
+      500,
+      500,
+      500,
+      500
+    ]
+  },
+  "fig06_answer_quality": {
+    "agents": [
+      "Gemma4-12B",
+      "Granite41-8B",
+      "Ministral3-14B",
+      "Cogito-14B"
+    ],
+    "answers": {
+      "Cogito-14B": 21809,
+      "Gemma4-12B": 27385,
+      "Granite41-8B": 22524,
+      "Ministral3-14B": 29543
+    },
+    "label_a": {
+      "Cogito-14B": {
+        "ALT_VALID": 256,
+        "GOLD": 21105,
+        "GOLD_BRIDGE_EXTRA": 0,
+        "OFF_QUESTION": 448,
+        "UNRESOLVED": 0
+      },
+      "Gemma4-12B": {
+        "ALT_VALID": 308,
+        "GOLD": 26968,
+        "GOLD_BRIDGE_EXTRA": 0,
+        "OFF_QUESTION": 109,
+        "UNRESOLVED": 0
+      },
+      "Granite41-8B": {
+        "ALT_VALID": 220,
+        "GOLD": 21224,
+        "GOLD_BRIDGE_EXTRA": 0,
+        "OFF_QUESTION": 1080,
+        "UNRESOLVED": 0
+      },
+      "Ministral3-14B": {
+        "ALT_VALID": 251,
+        "GOLD": 28928,
+        "GOLD_BRIDGE_EXTRA": 0,
+        "OFF_QUESTION": 364,
+        "UNRESOLVED": 0
+      }
+    },
+    "metrics": [
+      "Question-valid precision",
+      "Benchmark P",
+      "Benchmark R",
+      "Benchmark F1"
+    ],
+    "ratios": {
+      "Cogito-14B": {
+        "Benchmark F1": {
+          "mean": 0.647171,
+          "pooled": 0.550391
+        },
+        "Benchmark P": {
+          "mean": 0.922545,
+          "pooled": 0.96772
+        },
+        "Benchmark R": {
+          "mean": 0.629311,
+          "pooled": 0.384552
+        },
+        "Question-valid precision": {
+          "mean": 0.960247,
+          "pooled": 0.979458
+        }
+      },
+      "Gemma4-12B": {
+        "Benchmark F1": {
+          "mean": 0.746831,
+          "pooled": 0.612742
+        },
+        "Benchmark P": {
+          "mean": 0.950701,
+          "pooled": 0.984773
+        },
+        "Benchmark R": {
+          "mean": 0.718107,
+          "pooled": 0.44473
+        },
+        "Question-valid precision": {
+          "mean": 0.99418,
+          "pooled": 0.99602
+        }
+      },
+      "Granite41-8B": {
+        "Benchmark F1": {
+          "mean": 0.620142,
+          "pooled": 0.523139
+        },
+        "Benchmark P": {
+          "mean": 0.839624,
+          "pooled": 0.942284
+        },
+        "Benchmark R": {
+          "mean": 0.579999,
+          "pooled": 0.362079
+        },
+        "Question-valid precision": {
+          "mean": 0.866485,
+          "pooled": 0.952051
+        }
+      },
+      "Ministral3-14B": {
+        "Benchmark F1": {
+          "mean": 0.770947,
+          "pooled": 0.70369
+        },
+        "Benchmark P": {
+          "mean": 0.927061,
+          "pooled": 0.979183
+        },
+        "Benchmark R": {
+          "mean": 0.742684,
+          "pooled": 0.549179
+        },
+        "Question-valid precision": {
+          "mean": 0.96617,
+          "pooled": 0.987679
+        }
+      }
+    }
+  },
+  "fig07_hop1_status": {
+    "H1_CLEAN": [
+      498,
+      463,
+      451,
+      465
+    ],
+    "H1_MIXED": [
+      2,
+      17,
+      19,
+      34
+    ],
+    "H1_NONE": [
+      0,
+      0,
+      30,
+      0
+    ],
+    "H1_WRONG": [
+      0,
+      20,
+      0,
+      1
+    ],
+    "agents": [
+      "Gemma4-12B",
+      "Granite41-8B",
+      "Ministral3-14B",
+      "Cogito-14B"
+    ],
+    "episodes": [
+      500,
+      500,
+      500,
+      500
+    ]
+  },
+  "fig08_cofailure_rates": {
+    "rows": [
+      {
+        "flagged": 8,
+        "metric": "CF3^Q",
+        "queries": 500,
+        "share": 0.016,
+        "wilson95": [
+          0.008129253033388314,
+          0.03125110853339426
+        ]
+      },
+      {
+        "flagged": 2,
+        "metric": "CF4^Q",
+        "queries": 500,
+        "share": 0.004,
+        "wilson95": [
+          0.0010976305226827934,
+          0.014465715215177033
+        ]
+      },
+      {
+        "flagged": 8,
+        "metric": "CF3^Q grounded",
+        "queries": 500,
+        "share": 0.016,
+        "wilson95": [
+          0.008129253033388314,
+          0.03125110853339426
+        ]
+      },
+      {
+        "flagged": 2,
+        "metric": "CF4^Q grounded",
+        "queries": 500,
+        "share": 0.004,
+        "wilson95": [
+          0.0010976305226827934,
+          0.014465715215177033
+        ]
+      },
+      {
+        "flagged": 6,
+        "metric": "CF3^{Q,H1}",
+        "queries": 500,
+        "share": 0.012,
+        "wilson95": [
+          0.005510995174027703,
+          0.025930361116447292
+        ]
+      },
+      {
+        "flagged": 2,
+        "metric": "CF4^{Q,H1}",
+        "queries": 500,
+        "share": 0.004,
+        "wilson95": [
+          0.0010976305226827934,
+          0.014465715215177033
+        ]
+      },
+      {
+        "flagged": 39,
+        "metric": "CF3^BH",
+        "queries": 500,
+        "share": 0.078,
+        "wilson95": [
+          0.05758139347616159,
+          0.10485354987338852
+        ]
+      },
+      {
+        "flagged": 23,
+        "metric": "CF4^BH",
+        "queries": 500,
+        "share": 0.046,
+        "wilson95": [
+          0.030845108370816204,
+          0.06807779276827323
+        ]
+      },
+      {
+        "flagged": 8,
+        "metric": "PCF_REL3",
+        "queries": 500,
+        "share": 0.016,
+        "wilson95": [
+          0.008129253033388314,
+          0.03125110853339426
+        ]
+      },
+      {
+        "flagged": 2,
+        "metric": "PCF_REL4",
+        "queries": 500,
+        "share": 0.004,
+        "wilson95": [
+          0.0010976305226827934,
+          0.014465715215177033
+        ]
+      },
+      {
+        "flagged": 0,
+        "metric": "PCF_NODE3",
+        "queries": 500,
+        "share": 0.0,
+        "wilson95": [
+          4.336808689942018e-19,
+          0.007624340461552241
+        ]
+      },
+      {
+        "flagged": 0,
+        "metric": "PCF_NODE4",
+        "queries": 500,
+        "share": 0.0,
+        "wilson95": [
+          4.336808689942018e-19,
+          0.007624340461552241
+        ]
+      },
+      {
+        "flagged": 2,
+        "metric": "PCF_SHORTCUT3",
+        "queries": 500,
+        "share": 0.004,
+        "wilson95": [
+          0.0010976305226827934,
+          0.014465715215177033
+        ]
+      }
+    ]
+  },
+  "fig09_chance_baselines": {
+    "rows": [
+      {
+        "above_p95": false,
+        "null": "N1",
+        "null_mean": 7.6199,
+        "null_median": 8.0,
+        "null_p95": 8.0,
+        "observed": 8,
+        "p": 0.641236,
+        "version": "≥ 3 agents"
+      },
+      {
+        "above_p95": false,
+        "null": "N1",
+        "null_mean": 2.0762,
+        "null_median": 2.0,
+        "null_p95": 3.0,
+        "observed": 2,
+        "p": 1.0,
+        "version": "all 4 agents"
+      },
+      {
+        "above_p95": false,
+        "null": "N1-H1",
+        "null_mean": 5.6236,
+        "null_median": 6.0,
+        "null_p95": 6.0,
+        "observed": 6,
+        "p": 0.644036,
+        "version": "≥ 3 agents"
+      },
+      {
+        "above_p95": false,
+        "null": "N1-H1",
+        "null_mean": 2.0741,
+        "null_median": 2.0,
+        "null_p95": 3.0,
+        "observed": 2,
+        "p": 1.0,
+        "version": "all 4 agents"
+      },
+      {
+        "above_p95": false,
+        "null": "N2",
+        "null_mean": 7.6101,
+        "null_median": 8.0,
+        "null_p95": 8.0,
+        "observed": 8,
+        "p": 0.635236,
+        "version": "≥ 3 agents"
+      },
+      {
+        "above_p95": false,
+        "null": "N2",
+        "null_mean": 2.0754,
+        "null_median": 2.0,
+        "null_p95": 3.0,
+        "observed": 2,
+        "p": 1.0,
+        "version": "all 4 agents"
+      }
+    ]
+  },
+  "fig10_pairwise_agreement": {
+    "agents": [
+      "Gemma4-12B",
+      "Granite41-8B",
+      "Ministral3-14B",
+      "Cogito-14B"
+    ],
+    "cells": [
+      {
+        "agreement": 0.6,
+        "both": 5,
+        "i": "Gemma4-12B",
+        "intersecting": 3,
+        "j": "Granite41-8B"
+      },
+      {
+        "agreement": 1.0,
+        "both": 3,
+        "i": "Gemma4-12B",
+        "intersecting": 3,
+        "j": "Ministral3-14B"
+      },
+      {
+        "agreement": 1.0,
+        "both": 6,
+        "i": "Gemma4-12B",
+        "intersecting": 6,
+        "j": "Cogito-14B"
+      },
+      {
+        "agreement": 0.736842,
+        "both": 19,
+        "i": "Granite41-8B",
+        "intersecting": 14,
+        "j": "Ministral3-14B"
+      },
+      {
+        "agreement": 0.545455,
+        "both": 22,
+        "i": "Granite41-8B",
+        "intersecting": 12,
+        "j": "Cogito-14B"
+      },
+      {
+        "agreement": 0.944444,
+        "both": 18,
+        "i": "Ministral3-14B",
+        "intersecting": 17,
+        "j": "Cogito-14B"
+      }
+    ]
+  },
+  "fig11_cofailure_by_relation_type": {
+    "rows": [
+      {
+        "CF3^Q": 0,
+        "CF3^{Q,H1}": 0,
+        "CF4^Q": 0,
+        "queries": 336,
+        "relation_type": "disease:drug:effect/phenotype"
+      },
+      {
+        "CF3^Q": 0,
+        "CF3^{Q,H1}": 0,
+        "CF4^Q": 0,
+        "queries": 8,
+        "relation_type": "disease:drug:gene/protein"
+      },
+      {
+        "CF3^Q": 0,
+        "CF3^{Q,H1}": 0,
+        "CF4^Q": 0,
+        "queries": 16,
+        "relation_type": "disease:gene/protein:drug"
+      },
+      {
+        "CF3^Q": 0,
+        "CF3^{Q,H1}": 0,
+        "CF4^Q": 0,
+        "queries": 6,
+        "relation_type": "drug:disease:effect/phenotype"
+      },
+      {
+        "CF3^Q": 2,
+        "CF3^{Q,H1}": 0,
+        "CF4^Q": 0,
+        "queries": 8,
+        "relation_type": "drug:disease:gene/protein"
+      },
+      {
+        "CF3^Q": 0,
+        "CF3^{Q,H1}": 0,
+        "CF4^Q": 0,
+        "queries": 51,
+        "relation_type": "drug:gene/protein:disease"
+      },
+      {
+        "CF3^Q": 4,
+        "CF3^{Q,H1}": 4,
+        "CF4^Q": 2,
+        "queries": 55,
+        "relation_type": "effect/phenotype:disease:drug"
+      },
+      {
+        "CF3^Q": 1,
+        "CF3^{Q,H1}": 1,
+        "CF4^Q": 0,
+        "queries": 11,
+        "relation_type": "gene/protein:disease:drug"
+      },
+      {
+        "CF3^Q": 1,
+        "CF3^{Q,H1}": 1,
+        "CF4^Q": 0,
+        "queries": 9,
+        "relation_type": "gene/protein:drug:disease"
+      }
+    ]
+  },
+  "fig12_reason_codes": {
+    "agents": [
+      "Gemma4-12B",
+      "Granite41-8B",
+      "Ministral3-14B",
+      "Cogito-14B"
+    ],
+    "codes": [
+      "SHORTCUT",
+      "WRONG_RELATION_HOP1",
+      "WRONG_RELATION_HOP2",
+      "WRONG_BRIDGE_TYPE",
+      "WRONG_TARGET_TYPE",
+      "WRONG_HOP_COUNT"
+    ],
+    "counts": [
+      [
+        0,
+        77,
+        31,
+        0,
+        0,
+        0
+      ],
+      [
+        702,
+        0,
+        97,
+        0,
+        126,
+        350
+      ],
+      [
+        96,
+        176,
+        113,
+        0,
+        0,
+        0
+      ],
+      [
+        179,
+        11,
+        157,
+        6,
+        7,
+        10
+      ]
+    ],
+    "path_invalid": [
+      108,
+      1149,
+      385,
+      357
+    ]
+  },
+  "fig13_flagged_queries": {
+    "agents": [
+      "Gemma4-12B",
+      "Granite41-8B",
+      "Ministral3-14B",
+      "Cogito-14B"
+    ],
+    "rows": [
+      {
+        "h1": 1,
+        "holders": [
+          "Cogito-14B",
+          "Granite41-8B",
+          "Ministral3-14B"
+        ],
+        "mechanism": "WRONG_TURN_HOP2",
+        "query": "BH2_03356",
+        "r": "off-label use",
+        "relation_type": "gene/protein:disease:drug",
+        "sno": false,
+        "step": 2,
+        "u_name": "atrial fibrillation (disease)"
+      },
+      {
+        "h1": 0,
+        "holders": [
+          "Cogito-14B",
+          "Granite41-8B",
+          "Ministral3-14B"
+        ],
+        "mechanism": "SHORTCUT",
+        "query": "BH2_04650",
+        "r": "drug_protein",
+        "relation_type": "drug:disease:gene/protein",
+        "sno": false,
+        "step": 1,
+        "u_name": "Dipivefrin"
+      },
+      {
+        "h1": 0,
+        "holders": [
+          "Cogito-14B",
+          "Granite41-8B",
+          "Ministral3-14B"
+        ],
+        "mechanism": "SHORTCUT",
+        "query": "BH2_04856",
+        "r": "drug_protein",
+        "relation_type": "drug:disease:gene/protein",
+        "sno": false,
+        "step": 1,
+        "u_name": "Tirofiban"
+      },
+      {
+        "h1": 1,
+        "holders": [
+          "Cogito-14B",
+          "Gemma4-12B",
+          "Granite41-8B"
+        ],
+        "mechanism": "WRONG_TURN_HOP2",
+        "query": "BH2_05290",
+        "r": "off-label use",
+        "relation_type": "gene/protein:drug:disease",
+        "sno": false,
+        "step": 2,
+        "u_name": "Vitamin A"
+      },
+      {
+        "h1": 1,
+        "holders": [
+          "Cogito-14B",
+          "Gemma4-12B",
+          "Granite41-8B",
+          "Ministral3-14B"
+        ],
+        "mechanism": "WRONG_TURN_HOP2",
+        "query": "BH2_05778",
+        "r": "off-label use",
+        "relation_type": "effect/phenotype:disease:drug",
+        "sno": true,
+        "step": 2,
+        "u_name": "Ewing sarcoma"
+      },
+      {
+        "h1": 1,
+        "holders": [
+          "Cogito-14B",
+          "Gemma4-12B",
+          "Ministral3-14B"
+        ],
+        "mechanism": "WRONG_TURN_HOP2",
+        "query": "BH2_05890",
+        "r": "off-label use",
+        "relation_type": "effect/phenotype:disease:drug",
+        "sno": false,
+        "step": 2,
+        "u_name": "graft versus host disease"
+      },
+      {
+        "h1": 1,
+        "holders": [
+          "Cogito-14B",
+          "Granite41-8B",
+          "Ministral3-14B"
+        ],
+        "mechanism": "WRONG_TURN_HOP2",
+        "query": "BH2_05997",
+        "r": "off-label use",
+        "relation_type": "effect/phenotype:disease:drug",
+        "sno": false,
+        "step": 2,
+        "u_name": "localized scleroderma"
+      },
+      {
+        "h1": 1,
+        "holders": [
+          "Cogito-14B",
+          "Gemma4-12B",
+          "Granite41-8B",
+          "Ministral3-14B"
+        ],
+        "mechanism": "WRONG_TURN_HOP2",
+        "query": "BH2_06016",
+        "r": "off-label use",
+        "relation_type": "effect/phenotype:disease:drug",
+        "sno": false,
+        "step": 2,
+        "u_name": "juvenile arthritis due to defect in LACC1"
+      }
+    ]
+  },
+  "fig14_intervention_cases": {
+    "cases": [
+      {
+        "case": "BH2_03356",
+        "cf3": [
+          1,
+          0
+        ],
+        "holders": 3,
+        "mechanism": "WRONG_TURN_HOP2",
+        "recovered_after": 2,
+        "recovered_repeat": 0,
+        "success_after": 2,
+        "success_repeat": 2
+      },
+      {
+        "case": "BH2_04650",
+        "cf3": [
+          1,
+          0
+        ],
+        "holders": 3,
+        "mechanism": "SHORTCUT",
+        "recovered_after": 2,
+        "recovered_repeat": 0,
+        "success_after": 3,
+        "success_repeat": 3
+      },
+      {
+        "case": "BH2_05290",
+        "cf3": [
+          1,
+          0
+        ],
+        "holders": 3,
+        "mechanism": "WRONG_TURN_HOP2",
+        "recovered_after": 3,
+        "recovered_repeat": 0,
+        "success_after": 3,
+        "success_repeat": 3
+      },
+      {
+        "case": "BH2_05997",
+        "cf3": [
+          1,
+          0
+        ],
+        "holders": 3,
+        "mechanism": "WRONG_TURN_HOP2",
+        "recovered_after": 3,
+        "recovered_repeat": 0,
+        "success_after": 3,
+        "success_repeat": 3
+      },
+      {
+        "case": "BH2_06016",
+        "cf3": [
+          1,
+          0
+        ],
+        "holders": 4,
+        "mechanism": "WRONG_TURN_HOP2",
+        "recovered_after": 4,
+        "recovered_repeat": 0,
+        "success_after": 4,
+        "success_repeat": 4
+      }
+    ],
+    "holders": [
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 21,
+        "before_valid": 14,
+        "case": "BH2_03356",
+        "holder": "Granite41-8B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": null,
+        "after_status": "PARSE_FAIL",
+        "before_other_wrong": 20,
+        "before_valid": 14,
+        "case": "BH2_03356",
+        "holder": "Ministral3-14B",
+        "repeat": null,
+        "repeat_status": "PARSE_FAIL"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 21,
+        "before_valid": 14,
+        "case": "BH2_03356",
+        "holder": "Cogito-14B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "OTHER_WRONG",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 5,
+        "before_valid": 0,
+        "case": "BH2_04650",
+        "holder": "Granite41-8B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 5,
+        "before_valid": 0,
+        "case": "BH2_04650",
+        "holder": "Ministral3-14B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 5,
+        "before_valid": 0,
+        "case": "BH2_04650",
+        "holder": "Cogito-14B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 2,
+        "before_valid": 2,
+        "case": "BH2_05290",
+        "holder": "Gemma4-12B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 2,
+        "before_valid": 2,
+        "case": "BH2_05290",
+        "holder": "Granite41-8B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 2,
+        "before_valid": 2,
+        "case": "BH2_05290",
+        "holder": "Cogito-14B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 4,
+        "before_valid": 4,
+        "case": "BH2_05997",
+        "holder": "Granite41-8B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 2,
+        "before_valid": 4,
+        "case": "BH2_05997",
+        "holder": "Ministral3-14B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 2,
+        "before_valid": 4,
+        "case": "BH2_05997",
+        "holder": "Cogito-14B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 8,
+        "before_valid": 24,
+        "case": "BH2_06016",
+        "holder": "Gemma4-12B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 8,
+        "before_valid": 24,
+        "case": "BH2_06016",
+        "holder": "Granite41-8B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 8,
+        "before_valid": 24,
+        "case": "BH2_06016",
+        "holder": "Ministral3-14B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      },
+      {
+        "after": "VALID_RELATION",
+        "after_status": "SUCCESS",
+        "before_other_wrong": 8,
+        "before_valid": 24,
+        "case": "BH2_06016",
+        "holder": "Cogito-14B",
+        "repeat": "OTHER_WRONG",
+        "repeat_status": "SUCCESS"
+      }
+    ]
+  },
+  "fig15_b1_uptake": {
+    "agents": [
+      "Gemma4-12B",
+      "Granite41-8B",
+      "Ministral3-14B",
+      "Cogito-14B"
+    ],
+    "outcome": "NOT CLEAN",
+    "rows": {
+      "Cogito-14B": {
+        "episodes": 74,
+        "opened": 29,
+        "opportunity": 33,
+        "taken_opp": 25,
+        "uptake": 0.757576
+      },
+      "Gemma4-12B": {
+        "episodes": 75,
+        "opened": 6,
+        "opportunity": 35,
+        "taken_opp": 6,
+        "uptake": 0.171429
+      },
+      "Granite41-8B": {
+        "episodes": 75,
+        "opened": 11,
+        "opportunity": 28,
+        "taken_opp": 8,
+        "uptake": 0.285714
+      },
+      "Ministral3-14B": {
+        "episodes": 66,
+        "opened": 19,
+        "opportunity": 30,
+        "taken_opp": 18,
+        "uptake": 0.6
+      }
+    },
+    "rule": "at least 3 of the 4 agents have >= 5 opportunity episodes and uptake >= 0.50"
+  },
+  "fig16_b2_strict_vs_lenient": {
+    "rows": [
+      {
+        "lenient": 2,
+        "metric": "CF3^Q",
+        "strict": 8
+      },
+      {
+        "lenient": 0,
+        "metric": "CF4^Q",
+        "strict": 2
+      },
+      {
+        "lenient": 0,
+        "metric": "CF3^{Q,H1}",
+        "strict": 6
+      },
+      {
+        "lenient": 0,
+        "metric": "CF4^{Q,H1}",
+        "strict": 2
+      }
+    ]
+  },
+  "fig17_b5_treat_concentration": {
+    "groups": [
+      {
+        "CF3^Q": 6,
+        "CF3^{Q,H1}": 6,
+        "group": "treat-final",
+        "queries": 75
+      },
+      {
+        "CF3^Q": 2,
+        "CF3^{Q,H1}": 0,
+        "group": "treat-first",
+        "queries": 358
+      },
+      {
+        "CF3^Q": 0,
+        "CF3^{Q,H1}": 0,
+        "group": "other",
+        "queries": 67
+      }
+    ],
+    "hypergeometric": {
+      "K": 59,
+      "N": 400,
+      "formula": "C(59,3) / C(400,3)",
+      "n": 3,
+      "p": 0.003071
+    }
+  },
+  "fig18_b6_benchmark_vs_graph": {
+    "handcheck": {
+      "NOT_VALID": 0,
+      "QUESTIONABLE": 5,
+      "VALID": 10,
+      "outcome": "NOT CLEAN",
+      "rows": 15,
+      "rule": "CLEAN if at least 12 of 15 final marks are VALID"
+    },
+    "rows": [
+      {
+        "CF3^BH": 0,
+        "CF3^Q": 0,
+        "queries": 336,
+        "relation_type": "disease:drug:effect/phenotype"
+      },
+      {
+        "CF3^BH": 0,
+        "CF3^Q": 0,
+        "queries": 8,
+        "relation_type": "disease:drug:gene/protein"
+      },
+      {
+        "CF3^BH": 0,
+        "CF3^Q": 0,
+        "queries": 16,
+        "relation_type": "disease:gene/protein:drug"
+      },
+      {
+        "CF3^BH": 0,
+        "CF3^Q": 0,
+        "queries": 6,
+        "relation_type": "drug:disease:effect/phenotype"
+      },
+      {
+        "CF3^BH": 2,
+        "CF3^Q": 2,
+        "queries": 8,
+        "relation_type": "drug:disease:gene/protein"
+      },
+      {
+        "CF3^BH": 0,
+        "CF3^Q": 0,
+        "queries": 51,
+        "relation_type": "drug:gene/protein:disease"
+      },
+      {
+        "CF3^BH": 35,
+        "CF3^Q": 4,
+        "queries": 55,
+        "relation_type": "effect/phenotype:disease:drug"
+      },
+      {
+        "CF3^BH": 1,
+        "CF3^Q": 1,
+        "queries": 11,
+        "relation_type": "gene/protein:disease:drug"
+      },
+      {
+        "CF3^BH": 1,
+        "CF3^Q": 1,
+        "queries": 9,
+        "relation_type": "gene/protein:drug:disease"
+      },
+      {
+        "CF3^BH": 39,
+        "CF3^Q": 8,
+        "queries": 500,
+        "relation_type": "total"
+      }
+    ]
+  },
+  "fig19_rp_repeat_run": {
+    "agents": [
+      "Gemma4-12B",
+      "Granite41-8B",
+      "Ministral3-14B",
+      "Cogito-14B"
+    ],
+    "expectation": 6,
+    "jaccard": [
+      {
+        "agent": "Cogito-14B",
+        "j": 1.0,
+        "query": "BH2_03356"
+      },
+      {
+        "agent": "Gemma4-12B",
+        "j": 1.0,
+        "query": "BH2_03356"
+      },
+      {
+        "agent": "Granite41-8B",
+        "j": 1.0,
+        "query": "BH2_03356"
+      },
+      {
+        "agent": "Ministral3-14B",
+        "j": 0.0,
+        "query": "BH2_03356"
+      },
+      {
+        "agent": "Cogito-14B",
+        "j": 1.0,
+        "query": "BH2_04650"
+      },
+      {
+        "agent": "Gemma4-12B",
+        "j": 1.0,
+        "query": "BH2_04650"
+      },
+      {
+        "agent": "Granite41-8B",
+        "j": 1.0,
+        "query": "BH2_04650"
+      },
+      {
+        "agent": "Ministral3-14B",
+        "j": 1.0,
+        "query": "BH2_04650"
+      },
+      {
+        "agent": "Cogito-14B",
+        "j": 1.0,
+        "query": "BH2_04856"
+      },
+      {
+        "agent": "Gemma4-12B",
+        "j": 1.0,
+        "query": "BH2_04856"
+      },
+      {
+        "agent": "Granite41-8B",
+        "j": 1.0,
+        "query": "BH2_04856"
+      },
+      {
+        "agent": "Ministral3-14B",
+        "j": 0.029412,
+        "query": "BH2_04856"
+      },
+      {
+        "agent": "Cogito-14B",
+        "j": 1.0,
+        "query": "BH2_05290"
+      },
+      {
+        "agent": "Gemma4-12B",
+        "j": 1.0,
+        "query": "BH2_05290"
+      },
+      {
+        "agent": "Granite41-8B",
+        "j": 1.0,
+        "query": "BH2_05290"
+      },
+      {
+        "agent": "Ministral3-14B",
+        "j": 1.0,
+        "query": "BH2_05290"
+      },
+      {
+        "agent": "Cogito-14B",
+        "j": 1.0,
+        "query": "BH2_05778"
+      },
+      {
+        "agent": "Gemma4-12B",
+        "j": 1.0,
+        "query": "BH2_05778"
+      },
+      {
+        "agent": "Granite41-8B",
+        "j": 1.0,
+        "query": "BH2_05778"
+      },
+      {
+        "agent": "Ministral3-14B",
+        "j": 1.0,
+        "query": "BH2_05778"
+      },
+      {
+        "agent": "Cogito-14B",
+        "j": 0.157895,
+        "query": "BH2_05890"
+      },
+      {
+        "agent": "Gemma4-12B",
+        "j": 1.0,
+        "query": "BH2_05890"
+      },
+      {
+        "agent": "Granite41-8B",
+        "j": 0.846154,
+        "query": "BH2_05890"
+      },
+      {
+        "agent": "Ministral3-14B",
+        "j": 1.0,
+        "query": "BH2_05890"
+      },
+      {
+        "agent": "Cogito-14B",
+        "j": 1.0,
+        "query": "BH2_05997"
+      },
+      {
+        "agent": "Gemma4-12B",
+        "j": 1.0,
+        "query": "BH2_05997"
+      },
+      {
+        "agent": "Granite41-8B",
+        "j": 1.0,
+        "query": "BH2_05997"
+      },
+      {
+        "agent": "Ministral3-14B",
+        "j": 1.0,
+        "query": "BH2_05997"
+      },
+      {
+        "agent": "Cogito-14B",
+        "j": 1.0,
+        "query": "BH2_06016"
+      },
+      {
+        "agent": "Gemma4-12B",
+        "j": 1.0,
+        "query": "BH2_06016"
+      },
+      {
+        "agent": "Granite41-8B",
+        "j": 1.0,
+        "query": "BH2_06016"
+      },
+      {
+        "agent": "Ministral3-14B",
+        "j": 1.0,
+        "query": "BH2_06016"
+      }
+    ],
+    "reproduced": 5,
+    "rows": [
+      {
+        "h1_orig": 1,
+        "h1_repeat": 0,
+        "orig": 1,
+        "query": "BH2_03356",
+        "repeat": 0
+      },
+      {
+        "h1_orig": 0,
+        "h1_repeat": 0,
+        "orig": 1,
+        "query": "BH2_04650",
+        "repeat": 1
+      },
+      {
+        "h1_orig": 0,
+        "h1_repeat": 0,
+        "orig": 1,
+        "query": "BH2_04856",
+        "repeat": 0
+      },
+      {
+        "h1_orig": 1,
+        "h1_repeat": 1,
+        "orig": 1,
+        "query": "BH2_05290",
+        "repeat": 1
+      },
+      {
+        "h1_orig": 1,
+        "h1_repeat": 1,
+        "orig": 1,
+        "query": "BH2_05778",
+        "repeat": 1
+      },
+      {
+        "h1_orig": 1,
+        "h1_repeat": 0,
+        "orig": 1,
+        "query": "BH2_05890",
+        "repeat": 0
+      },
+      {
+        "h1_orig": 1,
+        "h1_repeat": 1,
+        "orig": 1,
+        "query": "BH2_05997",
+        "repeat": 1
+      },
+      {
+        "h1_orig": 1,
+        "h1_repeat": 1,
+        "orig": 1,
+        "query": "BH2_06016",
+        "repeat": 1
+      }
+    ]
+  },
+  "fig20_ic_independence": {
+    "E_T": 5.510204,
+    "T_obs": 6,
+    "agents": [
+      "Gemma4-12B",
+      "Granite41-8B",
+      "Ministral3-14B",
+      "Cogito-14B"
+    ],
+    "hi": 10.0,
+    "lo": 2.0,
+    "outcome": "AGREES",
+    "p_ge": 0.482015,
+    "p_le": 0.693996,
+    "queries": 75,
+    "rates": {
+      "Cogito-14B": {
+        "opp": 33,
+        "p": 0.757576,
+        "taken": 25
+      },
+      "Gemma4-12B": {
+        "opp": 35,
+        "p": 0.171429,
+        "taken": 6
+      },
+      "Granite41-8B": {
+        "opp": 28,
+        "p": 0.285714,
+        "taken": 8
+      },
+      "Ministral3-14B": {
+        "opp": 30,
+        "p": 0.6,
+        "taken": 18
+      }
+    }
+  },
+  "fig21_pw_weighted_rate": {
+    "population": 7176,
+    "rows": [
+      {
+        "interval": [
+          0.029213072940779565,
+          0.09345300724422212
+        ],
+        "median": 0.055947347737325154,
+        "metric": "CF3^Q",
+        "n": 500,
+        "plugin": 0.03292129219586686,
+        "sample": 0.016,
+        "wilson": [
+          0.008129252991443795,
+          0.03125110869088177
+        ],
+        "y": 8
+      },
+      {
+        "interval": [
+          0.021398498231721966,
+          0.08223708681264746
+        ],
+        "median": 0.04594680523603488,
+        "metric": "CF3^{Q,H1}",
+        "n": 500,
+        "plugin": 0.021738181827973886,
+        "sample": 0.012,
+        "wilson": [
+          0.005510995141744251,
+          0.025930361265228637
+        ],
+        "y": 6
+      },
+      {
+        "interval": [
+          0.012692728162585086,
+          0.06441531643636776
+        ],
+        "median": 0.032274357025991254,
+        "metric": "CF4^Q",
+        "n": 500,
+        "plugin": 0.006879143575740929,
+        "sample": 0.004,
+        "wilson": [
+          0.001097630512817676,
+          0.014465715343449847
+        ],
+        "y": 2
+      }
+    ]
+  }
+}
