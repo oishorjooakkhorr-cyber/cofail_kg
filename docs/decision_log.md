@@ -3488,3 +3488,17 @@ full_v1 output could have shaped a reported result. The full_v1 files and the 20
 as they are.
 Data seen before deciding: no full_v1 output, by the researcher or Claude Code.
 Changes to protocol or decision rules: none.
+
+## 2026-11-15 — S39 — Teammate's answers to the points left unstated (adds to the entry above)
+Record (researcher, 2026-11-15): the teammate answered the three points that entry 2026-11-15 "S39 —
+Teammate's answer on full_v1" recorded as not stated. Relayed by the researcher:
+- Stop date: the teammate stopped full_v1 on 2026-11-12.
+- Instruction: S39 was run under no one's instruction. The "researcher instruction" wording in the
+  2026-11-11 S39 entries is therefore not accurate; those entries are kept as they are (old entries are
+  never edited), and this entry is the correction.
+- Outputs opened: no full_v1 output was opened.
+With this, items 4 and 5 of entry 2026-11-12 "S39 — full_v1 is outside the post-D7 plan" are closed.
+Consequence for results: none (as in the entry above). The data-seen history stands as logged: no full_v1
+output was seen by anyone before any decision of this plan.
+Data seen before deciding: no full_v1 output, by the researcher or Claude Code.
+Changes to protocol or decision rules: none.
