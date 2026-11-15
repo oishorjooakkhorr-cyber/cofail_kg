@@ -67,7 +67,9 @@ def test_sample_flow_counts():
         ("INCONSISTENT", "1"), ("LEAKY_QUESTION", "2"), ("SATURATED", "0"),
         ("Excluded (any of the above; counts above may overlap)", "3"), ("Primary population", "7"),
         ("Sampled: pilot", "2"), ("Sampled: expansion", "3"))]
-    d = M.x01(M.Tables({"table01a_relation_types": rel, "table01g_inclusion": inc}))
+    total = {"Relation type": "Total", "BioHopR rows": "14", "Gate D1": "1 PASS / 1 FAIL", "Queries validated": "10"}
+    d = M.x01(M.Tables({"table01a_relation_types": rel + [total], "table01g_inclusion": inc}))
+    assert d["relation_types"] == 2          # the Total row is not a relation type
     assert (d["biohopr_rows"], d["relation_types_pass"], d["rows_in_failed_types"], d["validated"]) == (14, 1, 4, 10)
     assert (d["excluded"], d["primary"], d["pilot"] + d["expansion"]) == (3, 7, 5)
 
@@ -161,7 +163,9 @@ def test_full_build_on_the_s38_tables(tmp_path):
     assert set(images) == {f[0] for f in M.FIGURES} and len(images) == 21
     cf = {r["metric"]: r for r in data["fig08_cofailure_rates"]["rows"]}
     assert (cf["CF3^Q"]["flagged"], cf["CF3^{Q,H1}"]["flagged"], cf["CF4^Q"]["flagged"]) == (8, 6, 2)
-    assert data["fig01_sample_flow"]["primary"] == 7176
+    flow = data["fig01_sample_flow"]
+    assert (flow["biohopr_rows"], flow["relation_types"], flow["relation_types_pass"]) == (7633, 12, 9)
+    assert (flow["rows_in_failed_types"], flow["validated"], flow["primary"]) == (256, 7377, 7176)
     assert sum(r["sample"] for r in data["fig04_sample_composition"]["rows"]) == 500
     assert json.loads(json.dumps(data)) == data          # every plotted number is serialisable
     assert t.used <= set(t.tables) | {"pw"}
