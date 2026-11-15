@@ -3469,3 +3469,22 @@ results/exploratory/pw_corrected/; results/exploratory/pw/ is left unchanged. Th
 logged sample rates, plug-in estimates and intervals exactly.
 Data seen before deciding: the PW outputs (commit 8fdd8e3). The median was not computed before this entry.
 Changes to protocol or decision rules: none.
+
+## 2026-11-15 — S39 — Teammate's answer on full_v1 (closes items 4–5 of entry 2026-11-12 "S39")
+Record (researcher, 2026-11-15): the researcher asked the teammate the open questions of entry 2026-11-12
+"S39 — full_v1 is outside the post-D7 plan" (items 4 and 5) and relays the answer here. The teammate's
+answer, as relayed: full_v1 was a side run, nothing else and nothing important, and the teammate stopped
+it afterwards.
+What this records:
+- Run status: stopped by the teammate. The stop date was not given.
+- Purpose (item 5): a side run of the teammate's. The answer does not name who gave the "researcher
+  instruction" recorded in the 2026-11-11 S39 entries beyond this.
+- Outputs opened (item 4): the answer does not say explicitly whether any full_v1 output was opened on the
+  run PC. Recorded as not stated.
+Consequence for results: none. No analysis of record uses full_v1 (entries 2026-11-12 "S39" and "Plan after
+D7"); the results of record remain pilot_v1 + expansion_v1 (500 queries). The follow-up (F1–F3), whose
+predictions P1 and P2 item 3 protected, was not run (entry 2026-11-13 "B1 — Outcome NOT CLEAN"), so no
+full_v1 output could have shaped a reported result. The full_v1 files and the 2026-11-11 entries are kept
+as they are.
+Data seen before deciding: no full_v1 output, by the researcher or Claude Code.
+Changes to protocol or decision rules: none.
