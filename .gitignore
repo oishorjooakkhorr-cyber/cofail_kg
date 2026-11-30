@@ -15,3 +15,7 @@ graphify-out/cache/
 graphify-out/manifest.json
 .cofail-backup-history/
 .pytest_tmp*/
+
+# Paper drafts stay private: they live on the local branch paper-drafts, which is never pushed.
+paper/
+tests/test_paper_figures.py
