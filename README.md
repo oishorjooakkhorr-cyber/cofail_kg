@@ -2,6 +2,39 @@
 
 CoFail-KG is a research project studying co-failure of independent local LLM agents answering multi-hop biomedical questions over a knowledge graph (PrimeKG, with questions from BioHopR). See `docs/` for the frozen protocol, decision rules, pipeline runbook, and progress log.
 
+## Start here
+
+This repository accompanies the paper *Do Independent LLM Agents Fail Together on a Biomedical
+Knowledge Graph? A Pre-Registered Study of Correlated Failures in Multi-Hop KG Reasoning*.
+
+| What | Where |
+|---|---|
+| Frozen protocol: hypotheses, metrics, null models and every scientific rule | `docs/frozen_pilot_protocol.md` |
+| Decision gates and their thresholds | `docs/decision_rules.md` |
+| Every later decision, dated, with the data seen at that point | `docs/decision_log.md` |
+| Hashes of frozen inputs: PrimeKG fingerprint, BioHopR revision, question manifests, model digests, prompt, tool schemas | `configs/frozen_hashes.yaml` |
+| Code, stage scripts and tests | `src/cofail_kg/`, `scripts/`, `tests/` |
+| Final tables | `results/reports/final/` |
+| Figures (`results/reports/figures/` is superseded) | `results/reports/figures_v2/` |
+| Exploratory analyses, labelled as exploratory | `results/exploratory/` |
+| Raw agent traces, one record per episode | `results/runs/` |
+
+**Pre-registration record.** The protocol was version-controlled in this repository rather than
+deposited in an external registry. The commit history is the dated record: it shows when each
+protocol version was frozen and when each gate result and later decision was committed.
+`docs/decision_log.md` cites the relevant commits.
+
+**Use of AI coding assistants.** AI coding assistants wrote code to the researchers'
+specifications. In the history, commits with author `Claude` or `Codex`, or with a
+`Co-Authored-By: Claude …` trailer (Claude Code, Anthropic), were made by them; other commits may
+also contain code they wrote. `CLAUDE.md` holds the rules the
+assistant had to follow (among them: it made no scientific decisions, and it could not change a
+metric, threshold, prompt or sample because results looked unfavorable), and
+`docs/pipeline_runbook.md` holds the stage-by-stage instructions it was given. The researchers made
+all scientific decisions.
+
+The sections below are the working notes kept while the pipeline was built.
+
 ## Research output backups
 
 Windows developers can upload research outputs after `git push` and download them
@@ -141,9 +174,16 @@ The S2 inspection outputs are committed. After running the script, `git diff` sh
 
 ## Data credits
 
-- **BioHopR** — multi-hop biomedical question benchmark, Hugging Face dataset
-  `knowlab-research/BioHopR`. Its dataset card declares the **MIT** license. This repository does
-  not redistribute the dataset, but `results/diagnostics/biohopr/` quotes a sample of its rows.
-- **PrimeKG** — the biomedical knowledge graph that BioHopR is built from and that the agents will
-  query. The S4 input source is Harvard Dataverse, DOI `10.7910/DVN/IXA7BM`; raw data and cached
-  tables are not redistributed by this repository. Source license terms remain to be recorded.
+- **BioHopR** — multi-hop biomedical question benchmark (Kim, Abdulle and Wu, Findings of ACL
+  2025), Hugging Face dataset `knowlab-research/BioHopR`. Its dataset card at the pinned revision
+  `08f06692c3900347e7405ba55ff6a6d330f55ddb` declares the **MIT** license. This repository
+  redistributes BioHopR question text and answer lists, under that license, in
+  `data/agent_inputs/`, `data/processed/`, `results/runs/` and `results/diagnostics/biohopr/`. The
+  license text is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The full dataset file
+  (`BioHopR.json`) is not in git; download it with `scripts/02_download_biohopr.py`.
+- **PrimeKG** — the biomedical knowledge graph that BioHopR is built from and that the agents
+  query (Chandak, Huang and Zitnik, Scientific Data 2023). Source: Harvard Dataverse, DOI
+  `10.7910/DVN/IXA7BM`, version 2.1, released under **CC0 1.0** (checked on the Dataverse record on
+  2026-12-01). This repository contains PrimeKG node identifiers, names and small derived tables;
+  the graph files (`kg.csv`, `nodes.csv`) and the prepared cache are not in git. PrimeKG combines
+  20 public resources; see the PrimeKG project for the terms of each source.
