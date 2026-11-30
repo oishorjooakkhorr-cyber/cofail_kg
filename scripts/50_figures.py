@@ -150,6 +150,11 @@ def per_agent(rows: list[dict]) -> list[dict]:
     return [r for r in rows if r["Agent"] != "All agents"]
 
 
+def relation_type_rows(t: Tables) -> list[dict]:
+    """Rows of Table 1a, one per relation type (the S38 table ends with a 'Total' row)."""
+    return [r for r in t.csv("table01a_relation_types") if r["Relation type"] != "Total"]
+
+
 def agent_order(t: Tables) -> list[str]:
     return [r["Agent"] for r in per_agent(where(t.csv("table02a_episode_status"), Split="All"))]
 
@@ -213,7 +218,7 @@ def clean_axis(ax, x=True, y=True):
 # Each figure: extract(t) -> JSON-serialisable data; draw(data) -> matplotlib figure.
 
 def x01(t):
-    rel = t.csv("table01a_relation_types")
+    rel = relation_type_rows(t)
     inc = {r["Item"]: inum(r["Queries"]) for r in t.csv("table01g_inclusion")}
     passed = [r for r in rel if r["Gate D1"] == "PASS"]
     return {"biohopr_rows": sum(inum(r["BioHopR rows"]) for r in rel), "relation_types": len(rel),
@@ -332,7 +337,7 @@ def d03(d):
 
 
 def x04(t):
-    rows = [r for r in t.csv("table01a_relation_types") if r["Gate D1"] == "PASS" and r["Primary population"]]
+    rows = [r for r in relation_type_rows(t) if r["Gate D1"] == "PASS" and r["Primary population"]]
     out = [{"relation_type": r["Relation type"], "population": inum(r["Primary population"]),
             "sample": inum(r["Pilot"]) + inum(r["Expansion"])} for r in rows]
     return {"rows": sorted(out, key=lambda r: (-r["population"], r["relation_type"]))}
@@ -1043,6 +1048,9 @@ def readme(commit: str, clean: bool) -> str:
              "from the S38 final tables (`results/reports/final/`) and the corrected PW output. Every plotted "
              "number is in `figure_data.json`; input hashes are in `provenance.json`. Nothing here is a new "
              "result or a gate input; the only number computed here is the Wilson 95% interval drawn in figure 08.\n",
+             "Correction (2026-11-15): supersedes `results/reports/figures/` (commit `09b04c4`), whose figure 01 "
+             "counted the `Total` row of Table 1a as a relation type (15,266 rows / 13 types / 7,889 failing-type "
+             "rows instead of 7,633 / 12 / 256). No other figure changed.\n",
              "| Figure | Section | Content | Source |", "|---|---|---|---|"]
     for name, section, title, source, _, _ in FIGURES:
         lines.append(f"| [{name}]({name}.png) ([PDF]({name}.pdf)) | {section} | {title} | {source} |")
@@ -1055,7 +1063,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--tables", default="results/reports/final")
     ap.add_argument("--pw", default="results/exploratory/pw_corrected/pw.json")
-    ap.add_argument("--out", default="results/reports/figures")
+    ap.add_argument("--out", default="results/reports/figures_v2")
     ap.add_argument("--allow-dirty", action="store_true", help="for tests only")
     args = ap.parse_args(argv)
     tables_dir, pw_path, out = ROOT / args.tables, ROOT / args.pw, ROOT / args.out
