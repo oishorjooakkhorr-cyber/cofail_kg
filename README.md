@@ -187,3 +187,9 @@ The S2 inspection outputs are committed. After running the script, `git diff` sh
   2026-12-01). This repository contains PrimeKG node identifiers, names and small derived tables;
   the graph files (`kg.csv`, `nodes.csv`) and the prepared cache are not in git. PrimeKG combines
   20 public resources; see the PrimeKG project for the terms of each source.
+
+## License
+
+The code and documents in this repository are released under the [MIT License](LICENSE).
+Third-party data keep their own licenses: BioHopR content is under the MIT License and PrimeKG
+under CC0 1.0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
